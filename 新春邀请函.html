@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>新春邀请函</title>
+    <!-- 移动端优化字体 -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 移动端重置和优化 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body {
+            font-family: 'Noto Serif SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #8B0000 0%, #a52a2a 100%);
+            color: #fff;
+            line-height: 1.5;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        /* 移动端容器 */
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            padding: 15px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* 顶部装饰 */
+        .top-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(to bottom, rgba(139, 0, 0, 0.9), transparent);
+            z-index: 1;
+        }
+        
+        /* 灯笼装饰 - 移动端优化 */
+        .lantern {
+            position: fixed;
+            width: 40px;
+            height: 55px;
+            background: radial-gradient(circle at 20px 20px, #FFD700, #FF4500);
+            border-radius: 20px 20px 10px 10px;
+            box-shadow: 0 4px 12px rgba(255, 69, 0, 0.5);
+            z-index: 1;
+        }
+        
+        .lantern::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 17px;
+            width: 6px;
+            height: 10px;
+            background-color: #FFD700;
+            border-radius: 3px;
+        }
+        
+        .lantern.left {
+            top: 10px;
+            left: 5%;
+        }
+        
+        .lantern.right {
+            top: 10px;
+            right: 5%;
+        }
+        
+        /* 邀请函卡片 */
+        .invitation-card {
+            background: linear-gradient(145deg, #B22222, #8B0000);
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 40px;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.3),
+                0 0 0 8px #FFD700,
+                inset 0 0 20px rgba(255, 215, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        
+        /* 福字背景 */
+        .fu-character {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(180deg);
+            font-size: 180px;
+            font-family: 'Ma Shan Zheng', cursive;
+            color: rgba(255, 215, 0, 0.08);
+            z-index: 0;
+            user-select: none;
+        }
+        
+        /* 标题区域 */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .title {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 2.2rem;
+            color: #FFD700;
+            text-shadow: 2px 2px 0 #8B0000;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            color: #FFEBCD;
+            letter-spacing: 3px;
+            opacity: 0.9;
+        }
+        
+        /* 内容区域 */
+        .content {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 20px;
+        }
+        
+        .content p {
+            margin-bottom: 15px;
+            font-size: 1rem;
+            text-align: center;
+            line-height: 1.6;
+        }
+        
+        .highlight {
+            color: #FFD700;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        /* 详情区域 */
+        .details {
+            background: rgba(139, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 18px;
+            margin: 20px 0;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 18px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed rgba(255, 215, 0, 0.4);
+        }
+        
+        .detail-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .detail-icon {
+            font-size: 1.4rem;
+            color: #FFD700;
+            width: 40px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        
+        .detail-text {
+            flex: 1;
+        }
+        
+        .detail-text h3 {
+            color: #FFD700;
+            margin-bottom: 6px;
+            font-size: 1.1rem;
+        }
+        
+        .detail-text p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        /* 地图链接区域 */
+        .map-links {
+            margin-top: 12px;
+        }
+        
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            margin: 5px;
+            padding: 8px 14px;
+            background: rgba(255, 215, 0, 0.1);
+            color: #FFD700;
+            text-decoration: none;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .map-link:hover,
+        .map-link:active {
+            background: rgba(255, 215, 0, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.2);
+        }
+        
+        .map-link i {
+            margin-right: 5px;
+            font-size: 0.9em;
+        }
+        
+        /* 倒计时 */
+        .countdown {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .countdown-title {
+            font-size: 1.3rem;
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+        
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .countdown-item {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 10px;
+            padding: 12px 6px;
+            min-width: 60px;
+            flex: 1;
+            max-width: 70px;
+        }
+        
+        .countdown-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #FFD700;
+            line-height: 1;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .countdown-label {
+            font-size: 0.85rem;
+            color: #FFEBCD;
+            margin-top: 4px;
+            opacity: 0.9;
+        }
+        
+        /* 按钮区域 */
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .btn {
+            padding: 16px 24px;
+            border-radius: 50px;
+            border: none;
+            font-family: 'Noto Serif SC', -apple-system, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            -webkit-appearance: none;
+            touch-action: manipulation;
+        }
+        
+        .btn:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-accept {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #8B0000;
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        .btn-accept:active {
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.6);
+        }
+        
+        .btn-decline {
+            background: rgba(255, 255, 255, 0.08);
+            color: #FFEBCD;
+            border: 2px solid rgba(255, 215, 0, 0.5);
+        }
+        
+        .btn-decline:active {
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            color: #FFEBCD;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .signature {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 2rem;
+            color: #FFD700;
+            margin-top: 15px;
+            text-shadow: 1px 1px 0 #8B0000;
+            letter-spacing: 2px;
+        }
+        
+        /* 烟花容器 */
+        .fireworks-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+            overflow: hidden;
+        }
+        
+        .firework-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+        
+        /* 模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .modal-content {
+            background: linear-gradient(145deg, #B22222, #8B0000);
+            border-radius: 20px;
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            border: 3px solid #FFD700;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-title {
+            color: #FFD700;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+        
+        .modal-message {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            padding: 0 5px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            font-size: 1.8rem;
+            color: #FFD700;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* 音乐控制 */
+        .audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #FFD700;
+            color: #8B0000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+            z-index: 50;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border: none;
+            -webkit-appearance: none;
+        }
+        
+        /* 触摸反馈 */
+        @media (hover: none) and (pointer: coarse) {
+            .btn, .map-link, .audio-control {
+                min-height: 44px; /* 苹果建议的最小触摸尺寸 */
+            }
+            
+            .btn:active, .map-link:active {
+                opacity: 0.8;
+            }
+        }
+        
+        /* 全面屏适配 */
+        @supports (padding: max(0px)) {
+            .container {
+                padding-left: max(15px, env(safe-area-inset-left));
+                padding-right: max(15px, env(safe-area-inset-right));
+                padding-bottom: max(15px, env(safe-area-inset-bottom));
+            }
+            
+            .audio-control {
+                right: max(20px, env(safe-area-inset-right));
+                bottom: max(20px, env(safe-area-inset-bottom));
+            }
+        }
+        
+        /* 加载动画 */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #8B0000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 215, 0, 0.3);
+            border-top-color: #FFD700;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* 微信内优化 */
+        .wechat-tip {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 200;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .wechat-tip h3 {
+            color: #FFD700;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+        
+        .wechat-tip p {
+            margin: 10px 0;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+        
+        .close-tip {
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: #FFD700;
+            color: #8B0000;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- 加载动画 -->
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+    </div>
+    
+    <!-- 微信提示 -->
+    <div class="wechat-tip" id="wechatTip">
+        <h3>🎉 新春邀请函 🎉</h3>
+        <p>点击右上角 ⋮ 或 …</p>
+        <p>选择"在浏览器中打开"</p>
+        <p>获得最佳体验效果</p>
+        <button class="close-tip">我知道了</button>
+    </div>
+    
+    <!-- 装饰元素 -->
+    <div class="top-decoration"></div>
+    <div class="lantern left"></div>
+    <div class="lantern right"></div>
+    
+    <!-- 烟花容器 -->
+    <div class="fireworks-container" id="fireworks"></div>
+    
+    <!-- 音乐控制 -->
+    <button class="audio-control" id="audioControl">
+        <i class="fas fa-volume-up"></i>
+    </button>
+    
+    <!-- 主内容 -->
+    <div class="container">
+        <div class="invitation-card">
+            <!-- 福字背景 -->
+            <div class="fu-character">福</div>
+            
+            <!-- 标题 -->
+            <div class="header">
+                <h1 class="title">新春邀请函</h1>
+                <div class="subtitle">INVITATION</div>
+            </div>
+            
+            <!-- 内容 -->
+            <div class="content">
+                <p>尊敬的 <span class="highlight" id="guestName">亲友</span>：</p>
+                <p>骏马奔腾辞旧岁，春风送暖迎新年。值此丙午马年即将到来之际，诚邀您共赴新春团年饭，欢聚一堂话团圆。</p>
+            </div>
+            
+            <!-- 详情 -->
+            <div class="details">
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="detail-text">
+                        <h3>时间</h3>
+                        <p>2026年2月16日（除夕） 10:00</p>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="detail-text">
+                        <h3>地点</h3>
+                        <p>软件园中路10附122号 丰乐楼 居然之家对面</p>
+                        <div class="map-links">
+                            <a href="javascript:void(0);" class="map-link" id="appleMapLink">
+                                <i class="fab fa-apple"></i> 苹果地图
+                            </a>
+                            <a href="javascript:void(0);" class="map-link" id="baiduMapLink">
+                                <i class="fas fa-map"></i> 百度地图
+                            </a>
+                            <a href="javascript:void(0);" class="map-link" id="gaodeMapLink">
+                                <i class="fas fa-location-arrow"></i> 高德地图
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="detail-text">
+                        <h3>宴席</h3>
+                        <p>传统年菜 & 特色佳肴</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 倒计时 -->
+            <div class="countdown">
+                <div class="countdown-title">距离丙午马年除夕还有</div>
+                <div class="countdown-container">
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="days">00</div>
+                        <div class="countdown-label">天</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="hours">00</div>
+                        <div class="countdown-label">时</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="minutes">00</div>
+                        <div class="countdown-label">分</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="seconds">00</div>
+                        <div class="countdown-label">秒</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 按钮 -->
+            <div class="buttons">
+                <button class="btn btn-accept" id="acceptBtn">
+                    <i class="fas fa-check-circle"></i> 欣然赴约
+                </button>
+                <button class="btn btn-decline" id="declineBtn">
+                    <i class="fas fa-times-circle"></i> 遗憾缺席
+                </button>
+            </div>
+            
+            <!-- 页脚 -->
+            <div class="footer">
+                <p>敬请光临，共度佳节！</p>
+                <div class="signature">团年饭</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 模态框 -->
+    <div class="modal" id="responseModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2 class="modal-title" id="modalTitle">感谢回复</h2>
+            <div class="modal-message" id="modalMessage"></div>
+            <button class="btn btn-accept" id="modalCloseBtn">确认</button>
+        </div>
+    </div>
+    
+    <!-- 背景音乐 -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-happy-new-year-2021-2849.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // 移动端优化代码
+        document.addEventListener('DOMContentLoaded', function() {
+            // 隐藏加载动画
+            setTimeout(() => {
+                document.getElementById('loading').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loading').style.display = 'none';
+                }, 500);
+            }, 800);
+            
+            // 检测微信环境
+            function isWechatBrowser() {
+                const ua = navigator.userAgent.toLowerCase();
+                return ua.indexOf('micromessenger') !== -1;
+            }
+            
+            if (isWechatBrowser()) {
+                document.getElementById('wechatTip').style.display = 'flex';
+                document.querySelector('.close-tip').addEventListener('click', function() {
+                    document.getElementById('wechatTip').style.display = 'none';
+                });
+            }
+            
+            // 触摸优化
+            document.addEventListener('touchstart', function(){}, {passive: true});
+            
+            // 倒计时功能
+            function updateCountdown() {
+                const newYearsEve = new Date('2026-02-16T10:00:00').getTime();
+                const now = new Date().getTime();
+                const timeLeft = newYearsEve - now;
+                
+                if (timeLeft < 0) {
+                    document.querySelector('.countdown-title').textContent = "丙午马年除夕快乐！";
+                    document.getElementById('days').textContent = "00";
+                    document.getElementById('hours').textContent = "00";
+                    document.getElementById('minutes').textContent = "00";
+                    document.getElementById('seconds').textContent = "00";
+                    return;
+                }
+                
+                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            }
+            
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            
+            // 地图链接
+            const locationAddress = "软件园中路10附122号丰乐楼居然之家对面";
+            
+            document.getElementById('appleMapLink').addEventListener('click', function() {
+                const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+                if (isIOS) {
+                    window.location.href = `maps://?q=${encodeURIComponent(locationAddress)}`;
+                    setTimeout(() => {
+                        window.location.href = `http://maps.apple.com/?q=${encodeURIComponent(locationAddress)}`;
+                    }, 500);
+                } else {
+                    alert('苹果地图仅在iOS设备上可用');
+                }
+            });
+            
+            document.getElementById('baiduMapLink').addEventListener('click', function() {
+                window.location.href = `baidumap://map/geocoder?address=${encodeURIComponent(locationAddress)}&src=webapp`;
+                setTimeout(() => {
+                    window.location.href = `https://map.baidu.com/search/${encodeURIComponent(locationAddress)}`;
+                }, 500);
+            });
+            
+            document.getElementById('gaodeMapLink').addEventListener('click', function() {
+                window.location.href = `amapuri://route/plan/?dname=${encodeURIComponent(locationAddress)}&dev=0&t=0`;
+                setTimeout(() => {
+                    window.location.href = `https://uri.amap.com/search?query=${encodeURIComponent(locationAddress)}`;
+                }, 500);
+            });
+            
+            // 烟花效果
+            function createFirework(x, y) {
+                const colors = ['#FFD700', '#FF4500', '#FF1493', '#00FFFF'];
+                const particleCount = 30;
+                
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'firework-particle';
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.backgroundColor = color;
+                    particle.style.boxShadow = `0 0 8px ${color}`;
+                    
+                    const size = Math.random() * 5 + 2;
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    
+                    particle.style.left = `${x}px`;
+                    particle.style.top = `${y}px`;
+                    
+                    document.getElementById('fireworks').appendChild(particle);
+                    
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = Math.random() * 80 + 40;
+                    const duration = Math.random() * 0.8 + 0.3;
+                    
+                    particle.style.transition = `all ${duration}s ease-out`;
+                    particle.style.opacity = '1';
+                    
+                    setTimeout(() => {
+                        particle.style.left = `${x + Math.cos(angle) * distance}px`;
+                        particle.style.top = `${y + Math.sin(angle) * distance}px`;
+                        particle.style.opacity = '0';
+                    }, 10);
+                    
+                    setTimeout(() => particle.remove(), duration * 1000 + 100);
+                }
+            }
+            
+            // 交互按钮
+            document.getElementById('acceptBtn').addEventListener('click', function() {
+                document.getElementById('modalTitle').textContent = "感谢接受邀请！";
+                document.getElementById('modalMessage').innerHTML = 
+                    "我们非常高兴您能出席我们的丙午马年除夕团年饭！<br><br>" +
+                    "期待与您共度美好时光！<br><br>" +
+                    "请准时赴约。";
+                document.getElementById('responseModal').style.display = 'flex';
+                
+                // 触发烟花
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        createFirework(
+                            Math.random() * window.innerWidth,
+                            Math.random() * window.innerHeight
+                        );
+                    }, i * 200);
+                }
+            });
+            
+            document.getElementById('declineBtn').addEventListener('click', function() {
+                document.getElementById('modalTitle').textContent = "遗憾您不能出席";
+                document.getElementById('modalMessage').innerHTML = 
+                    "我们理解并尊重您的决定。<br><br>" +
+                    "祝您和家人丙午马年快乐！<br><br>" +
+                    "希望明年能与您相聚！";
+                document.getElementById('responseModal').style.display = 'flex';
+            });
+            
+            // 关闭模态框
+            document.getElementById('closeModal').addEventListener('click', function() {
+                document.getElementById('responseModal').style.display = 'none';
+            });
+            
+            document.getElementById('modalCloseBtn').addEventListener('click', function() {
+                document.getElementById('responseModal').style.display = 'none';
+            });
+            
+            document.getElementById('responseModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            });
+            
+            // 音乐控制
+            const audioControl = document.getElementById('audioControl');
+            const bgMusic = document.getElementById('bgMusic');
+            let isMuted = false;
+            
+            // 触摸交互后尝试播放音乐
+            let audioInitialized = false;
+            function initAudio() {
+                if (audioInitialized) return;
+                audioInitialized = true;
+                
+                bgMusic.volume = 0.4;
+                try {
+                    const playPromise = bgMusic.play();
+                    if (playPromise !== undefined) {
+                        playPromise.catch(e => {
+                            console.log("音频自动播放被阻止");
+                        });
+                    }
+                } catch(e) {
+                    console.log("音频播放错误:", e);
+                }
+            }
+            
+            // 页面触摸后初始化音频
+            document.addEventListener('touchstart', initAudio, { once: true });
+            document.addEventListener('click', initAudio, { once: true });
+            
+            audioControl.addEventListener('click', function() {
+                isMuted = !isMuted;
+                if (isMuted) {
+                    bgMusic.pause();
+                    audioControl.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                } else {
+                    bgMusic.play();
+                    audioControl.innerHTML = '<i class="fas fa-volume-up"></i>';
+                }
+            });
+            
+            // 点击烟花效果
+            document.addEventListener('click', function(e) {
+                if (Math.random() > 0.5) {
+                    createFirework(e.clientX, e.clientY);
+                }
+            });
+            
+            // 触摸烟花效果
+            document.addEventListener('touchstart', function(e) {
+                if (e.touches.length > 0 && Math.random() > 0.6) {
+                    const touch = e.touches[0];
+                    createFirework(touch.clientX, touch.clientY);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
